@@ -3,7 +3,8 @@
 {% block content %}
 <div class="head"><div class="grow">
   <h1>Mahsulotlar</h1>
-  <p class="muted">Ro'yxat barcha filiallar uchun umumiy. Mahsulot o'chirilmaydi: kerak bo'lmasa "nofaol" qiling.</p>
+  <p class="muted">Ro'yxat barcha filiallar uchun umumiy.
+    {% if user.is_super %}Mahsulot o'chirilmaydi: kerak bo'lmasa "nofaol" qiling.{% else %}Yangi mahsulot kelib qolsa, shu yerdan qo'shing.{% endif %}</p>
 </div></div>
 
 {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
@@ -26,7 +27,7 @@
 
 <div class="tbl">
   <table class="stack">
-    <thead><tr><th>Mahsulot</th><th>Birlik</th><th>Guruh</th><th class="num">Minimal qoldiq</th><th>Holat</th><th></th></tr></thead>
+    <thead><tr><th>Mahsulot</th><th>Birlik</th><th>Guruh</th><th class="num">Minimal qoldiq</th><th>Holat</th>{% if user.is_super %}<th></th>{% endif %}</tr></thead>
     <tbody>
     {% for p in items %}
       <tr>
@@ -35,7 +36,7 @@
         <td>{{ p.category }}</td>
         <td class="num">{{ p.min_milli|qty if p.min_milli else '—' }}</td>
         <td>{% if p.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">nofaol</span>{% endif %}</td>
-        <td class="keep"><a class="btn sm" href="/admin/products/{{ p.id }}">Tahrirlash</a></td>
+        {% if user.is_super %}<td class="keep"><a class="btn sm" href="/admin/products/{{ p.id }}">Tahrirlash</a></td>{% endif %}
       </tr>
     {% else %}
       <tr><td colspan="6" class="muted">Topilmadi.</td></tr>

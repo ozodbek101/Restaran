@@ -62,11 +62,11 @@
       {{ item("/entry?kind=in", "in", "i-in", "Kirim") }}
       {{ item("/entry?kind=out", "out", "i-out", "Chiqim") }}
       {{ item("/entry?kind=count", "count", "i-count", "Qoldiq sanash") }}
+      {{ item("/admin/products", "products", "i-product", "Mahsulotlar") }}
       {{ item("/movements", "movements", "i-history", "Tarix") }}
       {{ item("/reports", "reports", "i-report", "Hisobotlar") }}
       {% if user.is_super %}
       <div class="side-group">Sozlamalar</div>
-      {{ item("/admin/products", "products", "i-product", "Mahsulotlar") }}
       {{ item("/admin/branches", "branches", "i-branch", "Filiallar") }}
       {{ item("/admin/users", "users", "i-users", "Foydalanuvchilar") }}
       <a href="/admin/requests" class="{{ 'on' if nav == 'requests' }}" {% if nav == 'requests' %}aria-current="page"{% endif %}>

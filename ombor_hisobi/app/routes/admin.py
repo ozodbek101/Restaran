@@ -15,7 +15,7 @@ from ..config import settings
 from ..db import get_db
 from ..models import ROLE_ADMIN, ROLE_SUPER, STATUS_ACTIVE, STATUS_PENDING, AuditLog, Branch, Product, User
 from ..security import hash_password
-from ..web import USERNAME_RE, audit, flash, fmt_qty, local_now, parse_int, parse_qty, render, super_user
+from ..web import USERNAME_RE, audit, current_user, flash, fmt_qty, local_now, parse_int, parse_qty, render, super_user
 
 router = APIRouter(prefix="/admin")
 
@@ -281,14 +281,14 @@ def _products_page(request, db, q="", error=None, form=None, status=200):
 
 
 @router.get("/products")
-def products(request: Request, q: str = "", user: User = Depends(super_user), db: Session = Depends(get_db)):
+def products(request: Request, q: str = "", user: User = Depends(current_user), db: Session = Depends(get_db)):
     return _products_page(request, db, q.strip())
 
 
 @router.post("/products")
 def product_create(
     request: Request, name: str = Form(""), unit: str = Form("kg"), category: str = Form(""),
-    min_qty: str = Form(""), user: User = Depends(super_user), db: Session = Depends(get_db),
+    min_qty: str = Form(""), user: User = Depends(current_user), db: Session = Depends(get_db),
 ):
     form, min_milli, error = _product_form(db, name, unit, category, min_qty)
     if error:
