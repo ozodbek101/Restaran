@@ -206,3 +206,21 @@ def report_product_excel(
               [f"{p.name if p else ''} ({p.unit if p else ''}) · {fmt_date(s)} – {fmt_date(e)} · {_label(b)}",
                f"Boshlang'ich qoldiq: {round(opening / 1000, 3)}"])
     return workbook_response(wb, f"mahsulot_{p.id if p else 0}_{s:%Y%m%d}_{e:%Y%m%d}.xlsx")
+
+
+@router.get("/reports/product.pdf")
+def report_product_pdf(
+    product: str = "", preset: str = "", month: str = "", start: str = "", end: str = "", branch: str = "",
+    user: User = Depends(current_user), db: Session = Depends(get_db),
+):
+    s, e, _ = resolve_range(preset, month, start, end)
+    b = resolve_branch(db, user, branch, allow_all=True)
+    p = _product(db, product)
+    opening, rows = product_daily(db, b.id if b else None, p.id, s, e) if p else (0, [])
+    title = f"{p.name if p else ''} ({p.unit if p else ''}): {fmt_date(s)} - {fmt_date(e)}"
+    intro = [f"{_label(b)} · Boshlang'ich qoldiq: {fmt_qty_pdf(opening)}"]
+    headers = ["Sana", "Hafta kuni", "Kirim", "Chiqim", "Kun oxiridagi qoldiq"]
+    data = [[fmt_date(r["day"]), weekday(r["day"]), fmt_qty_pdf(r["inc"]), fmt_qty_pdf(r["out"]),
+             fmt_qty_pdf(r["closing"])] for r in rows]
+    return pdf_response(f"mahsulot_{p.id if p else 0}_{s:%Y%m%d}_{e:%Y%m%d}.pdf", title, intro, headers, data,
+                        right_cols={2, 3, 4})

@@ -166,7 +166,8 @@
   // Ikki marta bosilib, ikki marta saqlanishining oldini olish (boshqa formalar).
   document.querySelectorAll("form[method=post]").forEach(function (f) {
     if (f.id === "entry-form") return;
-    f.addEventListener("submit", function () {
+    f.addEventListener("submit", function (e) {
+      if (e.defaultPrevented) return; // masalan, data-confirm bekor qilingan bo'lsa
       setTimeout(function () {
         f.querySelectorAll("button[type=submit]").forEach(function (b) { b.disabled = true; });
       }, 0);

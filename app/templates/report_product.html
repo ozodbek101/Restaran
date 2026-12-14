@@ -9,7 +9,10 @@
     <h1>{{ product.name }}: kunlik statistika</h1>
     <p class="muted">{{ start|d }} – {{ end|d }} · {{ branch.name if branch else 'Barcha filiallar' }} · o'lchov: {{ product.unit }}</p>
   </div>
-  <a class="btn" href="/reports/product.xlsx?{{ qs }}">Excelga yuklab olish</a>
+  <div class="dl-group">
+    <a class="btn xlsx" href="/reports/product.xlsx?{{ qs }}">Excel</a>
+    <a class="btn pdf" href="/reports/product.pdf?{{ qs }}">PDF</a>
+  </div>
 </div>
 
 {% set action = "/reports/product" %}

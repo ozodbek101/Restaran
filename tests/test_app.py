@@ -158,9 +158,11 @@ def test_branch_isolation(boss, admins):
     r = post(a2, f"/movements/{foreign}/cancel", {"reason": "test"})
     assert r.status_code == 404
 
-    # Admin sozlamalarga kira olmaydi.
-    for url in ("/admin/users", "/admin/products", "/admin/branches", "/admin/backup", "/admin/audit"):
+    # Admin sozlamalarga kira olmaydi (Mahsulotlar bundan mustasno: ko'ra va qo'sha oladi, tahrirlay olmaydi).
+    for url in ("/admin/users", "/admin/branches", "/admin/backup", "/admin/audit"):
         assert a1.get(url).status_code == 403
+    assert a1.get("/admin/products").status_code == 200
+    assert a1.get(f"/admin/products/{pid('Un')}").status_code == 403
 
     # Hisobot: admin faqat o'z filiali bo'yicha.
     rep = a2.get("/reports?preset=month&branch=1")
@@ -242,6 +244,87 @@ def test_admin_pages(boss):
     name = re.search(r"/admin/backup/file/(restaran-[\w-]+\.db)", page).group(1)
     assert boss.get(f"/admin/backup/file/{name}").content[:15] == b"SQLite format 3"
     assert boss.get("/admin/backup/file/..%2Fsecret_key").status_code == 404
+
+
+def test_reports_pdf(boss, admins):
+    a1, _ = admins
+    for client, url in (
+        (a1, "/reports.pdf?preset=month"), (boss, "/reports.pdf?preset=3m"),
+        (a1, f"/reports/product.pdf?product={pid('Sabzi')}&preset=30"), (boss, "/movements.pdf"),
+    ):
+        r = client.get(url)
+        assert r.status_code == 200, url
+        assert r.headers["content-type"] == "application/pdf"
+        assert r.content.startswith(b"%PDF")
+
+
+def test_registration_flow():
+    anon = TestClient(app)
+    token = csrf(anon, "/register")
+    r = anon.post("/register", data={
+        "csrf_token": token, "full_name": "Yangi Admin", "username": "yangi.admin",
+        "password": "parol-999", "confirm": "parol-999", "branch_id": "3",
+    }, follow_redirects=False)
+    assert r.status_code == 303
+    # Tasdiqlanmaguncha kira olmaydi.
+    r = login(anon, "yangi.admin", "parol-999")
+    assert r.status_code == 403 and "tasdiqlanmagan" in r.text
+    with SessionLocal() as db:
+        from app.models import STATUS_PENDING, User
+        pending = db.scalar(select(User).where(User.username == "yangi.admin"))
+        assert pending.status == STATUS_PENDING
+
+    with TestClient(app) as boss:
+        assert login(boss, "boss", "boss-real-pass").status_code == 303
+        assert "yangi.admin" in boss.get("/admin/requests").text
+        post(boss, f"/admin/requests/{pending.id}/approve", {}, "/admin/requests")
+    # Endi kira oladi.
+    assert login(anon, "yangi.admin", "parol-999").status_code == 303
+
+    # Rad etilgan so'rov butunlay o'chadi.
+    token = csrf(anon, "/register")
+    anon.post("/register", data={
+        "csrf_token": token, "full_name": "Rad Etiladi", "username": "rad.etiladi",
+        "password": "parol-999", "confirm": "parol-999", "branch_id": "3",
+    })
+    with SessionLocal() as db:
+        from app.models import User
+        rejected = db.scalar(select(User).where(User.username == "rad.etiladi"))
+    with TestClient(app) as boss:
+        login(boss, "boss", "boss-real-pass")
+        post(boss, f"/admin/requests/{rejected.id}/reject", {}, "/admin/requests")
+    with SessionLocal() as db:
+        from app.models import User
+        assert db.scalar(select(User).where(User.username == "rad.etiladi")) is None
+
+
+def test_user_delete(boss, admins):
+    a1, _ = admins
+    # Yozuvi bor foydalanuvchini o'chirib bo'lmaydi.
+    with SessionLocal() as db:
+        from app.models import User
+        f1 = db.scalar(select(User).where(User.username == "filial1"))
+    r = post(boss, f"/admin/users/{f1.id}/delete", {}, f"/admin/users/{f1.id}")
+    assert r.status_code == 422 and "bloklang" in r.text
+    with SessionLocal() as db:
+        from app.models import User
+        assert db.get(User, f1.id) is not None
+
+    # O'zini o'chira olmaydi.
+    r = post(boss, "/admin/users/1/delete", {}, "/admin/users/1")
+    assert r.status_code == 422 and "chira olmaysiz" in r.text
+
+    # Yozuvi yo'q foydalanuvchi butunlay o'chadi.
+    post(boss, "/admin/users", {"username": "bosh.yozuvsiz", "full_name": "Bo'sh", "password": "parol-123",
+                                "role": "admin", "branch_id": "5"}, "/admin/users")
+    with SessionLocal() as db:
+        from app.models import User
+        fresh = db.scalar(select(User).where(User.username == "bosh.yozuvsiz"))
+    r = post(boss, f"/admin/users/{fresh.id}/delete", {}, f"/admin/users/{fresh.id}")
+    assert r.status_code == 303
+    with SessionLocal() as db:
+        from app.models import User
+        assert db.get(User, fresh.id) is None
 
 
 def test_security(boss):
