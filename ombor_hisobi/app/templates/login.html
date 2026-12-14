@@ -3,68 +3,8 @@
 {% block body_class %}login-page{% endblock %}
 {% block content %}
 <div class="login">
-  <div class="login-art" aria-hidden="true">
-    <svg viewBox="0 0 480 400" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b5d"/><stop offset="1" stop-color="#0a4a41"/></linearGradient>
-        <linearGradient id="crate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a35b"/><stop offset="1" stop-color="#b9813c"/></linearGradient>
-      </defs>
-      <rect width="480" height="400" fill="url(#wall)"/>
-      <rect x="0" y="330" width="480" height="70" fill="#083a33"/>
-      <!-- tokchalar -->
-      <rect x="40" y="150" width="400" height="10" rx="3" fill="#e9e4d8"/>
-      <rect x="40" y="260" width="400" height="10" rx="3" fill="#e9e4d8"/>
-      <rect x="40" y="160" width="400" height="6" fill="#06302a" opacity=".35"/>
-      <rect x="40" y="270" width="400" height="6" fill="#06302a" opacity=".35"/>
-      <!-- yuqori: kartoshka -->
-      <g transform="translate(60 92)">
-        <ellipse cx="22" cy="10" rx="17" ry="12" fill="#c8a165"/><ellipse cx="50" cy="8" rx="18" ry="13" fill="#d4ad70"/><ellipse cx="78" cy="11" rx="16" ry="12" fill="#bf9558"/>
-        <rect x="0" y="12" width="100" height="46" rx="4" fill="url(#crate)"/><rect x="0" y="12" width="100" height="7" fill="#a46f2e"/>
-        <rect x="8" y="27" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/><rect x="8" y="41" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/>
-      </g>
-      <!-- yuqori: sabzi -->
-      <g transform="translate(190 82)">
-        <path d="M18 22 L30 -4 L36 22Z M44 22 L58 -8 L62 22Z M70 22 L80 -2 L88 22Z" fill="#3c9a4a"/>
-        <path d="M14 22 Q30 6 40 22Z M40 22 Q56 2 66 22Z M64 22 Q78 8 90 22Z" fill="#ef7d1a"/>
-        <rect x="0" y="22" width="100" height="46" rx="4" fill="url(#crate)"/><rect x="0" y="22" width="100" height="7" fill="#a46f2e"/>
-        <rect x="8" y="37" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/><rect x="8" y="51" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/>
-      </g>
-      <!-- yuqori: piyoz -->
-      <g transform="translate(320 92)">
-        <path d="M22 16 C8 16 6 0 22 -6 C38 0 36 16 22 16Z" fill="#c9762f"/><path d="M52 14 C36 14 34 -4 52 -10 C70 -4 68 14 52 14Z" fill="#d98a3e"/><path d="M80 16 C66 16 64 0 80 -6 C96 0 94 16 80 16Z" fill="#b8682a"/>
-        <rect x="0" y="12" width="100" height="46" rx="4" fill="url(#crate)"/><rect x="0" y="12" width="100" height="7" fill="#a46f2e"/>
-        <rect x="8" y="27" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/><rect x="8" y="41" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/>
-      </g>
-      <!-- pastki: pomidor, qop, yog' -->
-      <g transform="translate(60 196)">
-        <circle cx="22" cy="10" r="15" fill="#e0412f"/><circle cx="50" cy="6" r="16" fill="#ea4b35"/><circle cx="78" cy="10" r="14" fill="#d23a28"/>
-        <path d="M46 -9 l4 5 l4 -5" stroke="#3c9a4a" stroke-width="3" fill="none"/>
-        <rect x="0" y="16" width="100" height="48" rx="4" fill="url(#crate)"/><rect x="0" y="16" width="100" height="7" fill="#a46f2e"/>
-        <rect x="8" y="32" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/><rect x="8" y="46" width="84" height="5" rx="2" fill="#a46f2e" opacity=".55"/>
-      </g>
-      <g transform="translate(196 180)">
-        <path d="M10 80 C0 40 10 14 26 4 L74 4 C90 14 100 40 90 80Z" fill="#efe8d6"/>
-        <path d="M26 4 L74 4 L68 14 L32 14Z" fill="#d8cfb8"/>
-        <rect x="30" y="38" width="40" height="20" rx="3" fill="#0d5e52"/><text x="50" y="52" text-anchor="middle" font-size="11" font-family="system-ui" fill="#fff" font-weight="700">UN</text>
-      </g>
-      <g transform="translate(330 186)">
-        <rect x="8" y="10" width="26" height="64" rx="8" fill="#f2b705"/><rect x="14" y="0" width="14" height="12" rx="3" fill="#0d5e52"/>
-        <rect x="46" y="18" width="26" height="56" rx="8" fill="#f5c63a"/><rect x="52" y="8" width="14" height="12" rx="3" fill="#0d5e52"/>
-        <rect x="84" y="14" width="22" height="60" rx="7" fill="#e3a800"/><rect x="89" y="4" width="12" height="12" rx="3" fill="#0d5e52"/>
-      </g>
-      <!-- pol: tarozi -->
-      <g transform="translate(300 300)">
-        <rect x="0" y="22" width="120" height="34" rx="6" fill="#d7dcd9"/><rect x="10" y="30" width="44" height="18" rx="3" fill="#0b2f29"/>
-        <text x="32" y="44" text-anchor="middle" font-size="13" font-family="ui-monospace,monospace" fill="#7ef0b0">12,5</text>
-        <rect x="-6" y="14" width="132" height="10" rx="4" fill="#eef1ef"/>
-      </g>
-      <g transform="translate(60 304)" fill="#c8a165">
-        <ellipse cx="20" cy="40" rx="16" ry="11"/><ellipse cx="44" cy="44" rx="14" ry="10" fill="#bf9558"/>
-      </g>
-    </svg>
-  </div>
   <form class="card login-card" method="post" action="/login">
-    <h1>{{ settings.app_name }}</h1>
+    <h1>Restaran ombor hisobi</h1>
     <p class="muted">Filiallar bo'yicha mahsulot kirimi, chiqimi va qoldig'i.</p>
     {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
@@ -74,6 +14,7 @@
     <label for="password">Parol</label>
     <input id="password" type="password" name="password" autocomplete="current-password" required>
     <button class="btn primary wide" type="submit">Kirish</button>
+    <a class="btn wide" href="/register">Ro'yxatdan o'tish</a>
   </form>
 </div>
 {% endblock %}

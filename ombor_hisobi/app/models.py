@@ -26,6 +26,8 @@ ROLE_SUPER = "superuser"
 ROLE_ADMIN = "admin"
 KIND_IN = "in"
 KIND_OUT = "out"
+STATUS_ACTIVE = "active"
+STATUS_PENDING = "pending"
 
 
 def utcnow() -> datetime:
@@ -52,6 +54,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(20), default=ROLE_ADMIN)
     branch_id: Mapped[int | None] = mapped_column(ForeignKey("branches.id"), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    status: Mapped[str] = mapped_column(String(20), default=STATUS_ACTIVE)
     must_change_password: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -61,6 +64,10 @@ class User(Base):
     @property
     def is_super(self) -> bool:
         return self.role == ROLE_SUPER
+
+    @property
+    def is_pending(self) -> bool:
+        return self.status == STATUS_PENDING
 
     @property
     def display_name(self) -> str:

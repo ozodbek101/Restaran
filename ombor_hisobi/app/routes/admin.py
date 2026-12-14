@@ -2,7 +2,6 @@
 
 Hech narsa o'chirilmaydi: filial, foydalanuvchi va mahsulot "nofaol" qilinadi, tarix saqlanadi.
 """
-import re
 from collections import defaultdict
 from urllib.parse import urlencode
 
@@ -14,13 +13,12 @@ from sqlalchemy.orm import Session
 from ..backup import BACKUP_NAME_RE, list_backups, make_backup, sqlite_path
 from ..config import settings
 from ..db import get_db
-from ..models import ROLE_ADMIN, ROLE_SUPER, AuditLog, Branch, Product, User
+from ..models import ROLE_ADMIN, ROLE_SUPER, STATUS_ACTIVE, STATUS_PENDING, AuditLog, Branch, Product, User
 from ..security import hash_password
-from ..web import audit, flash, fmt_qty, local_now, parse_int, parse_qty, render, super_user
+from ..web import USERNAME_RE, audit, flash, fmt_qty, local_now, parse_int, parse_qty, render, super_user
 
 router = APIRouter(prefix="/admin")
 
-USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,64}$")
 UNITS = ["kg", "g", "l", "ml", "dona", "quti", "qop", "bog'", "paket", "blok"]
 
 
@@ -100,8 +98,12 @@ def branch_update(request: Request, bid: int, name: str = Form(""), address: str
 # ---------------- Foydalanuvchilar ----------------
 
 def _users_page(request, db, error=None, form=None, status=200):
-    items = list(db.scalars(select(User).order_by(User.role.desc(), User.branch_id, User.username)))
-    return render(request, "admin_users.html", status_code=status, nav="users", items=items,
+    items = list(db.scalars(
+        select(User).where(User.status != STATUS_PENDING)
+        .order_by(User.role.desc(), User.branch_id, User.username)
+    ))
+    pending = db.scalar(select(func.count(User.id)).where(User.status == STATUS_PENDING)) or 0
+    return render(request, "admin_users.html", status_code=status, nav="users", items=items, pending=pending,
                   branches=list(db.scalars(select(Branch).order_by(Branch.id))), error=error,
                   form=form or {"role": ROLE_ADMIN, "must_change": "on"})
 
@@ -194,6 +196,40 @@ def user_update(
     db.commit()
     flash(request, f"Saqlandi: {target.username}")
     return _redirect("/admin/users")
+
+
+@router.get("/requests")
+def requests_page(request: Request, user: User = Depends(super_user), db: Session = Depends(get_db)):
+    items = list(db.scalars(
+        select(User).where(User.status == STATUS_PENDING).order_by(User.created_at)
+    ))
+    return render(request, "admin_requests.html", nav="requests", items=items)
+
+
+@router.post("/requests/{uid}/approve")
+def request_approve(request: Request, uid: int, user: User = Depends(super_user), db: Session = Depends(get_db)):
+    target = db.get(User, uid) or _not_found()
+    if target.status != STATUS_PENDING:
+        return _redirect("/admin/requests")
+    target.status = STATUS_ACTIVE
+    audit(db, request, user, "request_approve",
+          f"So'rov tasdiqlandi: {target.username} ({target.branch.name if target.branch else '—'})")
+    db.commit()
+    flash(request, f"{target.username} tasdiqlandi. Endi tizimga kira oladi.")
+    return _redirect("/admin/requests")
+
+
+@router.post("/requests/{uid}/reject")
+def request_reject(request: Request, uid: int, user: User = Depends(super_user), db: Session = Depends(get_db)):
+    target = db.get(User, uid) or _not_found()
+    if target.status != STATUS_PENDING:
+        return _redirect("/admin/requests")
+    audit(db, request, user, "request_reject",
+          f"So'rov rad etildi: {target.username} ({target.branch.name if target.branch else '—'})")
+    db.delete(target)
+    db.commit()
+    flash(request, f"{target.username} so'rovi rad etildi.")
+    return _redirect("/admin/requests")
 
 
 @router.post("/users/{uid}/password")

@@ -1,5 +1,6 @@
 """Sahifalar uchun umumiy yordamchilar: shablonlar, kirish tekshiruvi, formatlash."""
 import hmac
+import re
 import secrets
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
@@ -8,15 +9,16 @@ from zoneinfo import ZoneInfo
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .config import settings
 from .db import get_db
-from .models import AuditLog, Branch, User
+from .models import AuditLog, Branch, STATUS_PENDING, User
 from .security import password_signature
 
 TZ = ZoneInfo(settings.timezone)
+USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,64}$")
 
 MONTHS = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul",
           "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"]
@@ -142,6 +144,7 @@ def csrf_token(request: Request) -> str:
 
 def render(request: Request, name: str, status_code: int = 200, **context):
     context.setdefault("user", getattr(request.state, "user", None))
+    context.setdefault("pending_requests", getattr(request.state, "pending_requests", 0))
     context.setdefault("nav", "")
     context["flashes"] = request.session.pop("_flash", [])
     context["csrf"] = csrf_token(request)
@@ -178,6 +181,10 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User:
         request.session.pop("sig", None)
         raise LoginRequired()
     request.state.user = user
+    if user.is_super:
+        request.state.pending_requests = db.scalar(
+            select(func.count(User.id)).where(User.status == STATUS_PENDING)
+        ) or 0
     if user.must_change_password and request.url.path not in ("/account/password", "/logout"):
         raise PasswordChangeRequired()
     return user

@@ -196,17 +196,39 @@ tr.weekend td:first-child{color:var(--out)}
 
 /* kirish sahifasi */
 .login-page main{padding-top:clamp(16px,6vh,64px);padding-bottom:40px}
-.login{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:980px;margin:0 auto}
-.login-art{background:#0a4a41;min-height:420px}
-.login-art svg{display:block;width:100%;height:100%}
-.login-card{border:0;border-radius:0;margin:0;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.login{display:flex;justify-content:center;max-width:480px;margin:0 auto}
+.login-card{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%}
 .login-card label{margin-top:10px}
 .login-card .btn{margin-top:18px}
+.login-card .btn+.btn{margin-top:10px}
+
+/* parol ustuni: nuqtalar + ko'zcha (yangi parol oynasini ochadi) */
+.pw-row{display:inline-flex;align-items:center;gap:8px}
+.pw-dots{letter-spacing:2px;color:var(--muted)}
+.eye-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;padding:0}
+.eye-btn:hover{color:var(--ink);border-color:var(--muted)}
+.eye-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pw-dialog{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink);max-width:360px;width:90vw}
+.pw-dialog::backdrop{background:rgba(0,0,0,.45)}
+.pw-dialog h2{margin:0 0 4px;font-size:17px}
+
+/* hisob (sidebar pastki qism) */
+.account{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;text-decoration:none;color:#fff}
+.account:hover{background:rgba(255,255,255,.12)}
+.avatar{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700;font-size:14px}
+.account-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.account-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-info small{opacity:.75}
+.side-foot .logout-btn{flex:none;width:40px;height:40px;padding:0;justify-content:center}
+.side-foot-row{display:flex;align-items:center;gap:4px}
+.side-foot-row .account{flex:1;min-width:0}
+
+/* so'rovlar bildirishnomasi (qo'ng'iroq) */
+.bell{position:relative}
+.bell-badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#d93025;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
 
 /* telefon */
 @media (max-width:720px){
-  .login{grid-template-columns:1fr}
-  .login-art{min-height:190px;max-height:220px}
   .qty-input{width:96px}
   .bar-col{display:none}
 }

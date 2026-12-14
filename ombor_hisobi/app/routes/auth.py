@@ -1,4 +1,4 @@
-"""Kirish, chiqish, parolni almashtirish."""
+"""Kirish, chiqish, ro'yxatdan o'tish so'rovi, parolni almashtirish."""
 import threading
 import time
 
@@ -8,9 +8,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..models import User, utcnow
+from ..models import ROLE_ADMIN, STATUS_PENDING, Branch, User, utcnow
 from ..security import DUMMY_HASH, hash_password, password_signature, verify_password
-from ..web import audit, client_ip, current_user, flash, render
+from ..web import USERNAME_RE, active_branches, audit, client_ip, current_user, flash, parse_int, render
 
 router = APIRouter()
 
@@ -84,6 +84,8 @@ def login(
         audit(db, request, user, "login_failed", "Noto'g'ri parol")
         db.commit()
         return fail("Login yoki parol noto'g'ri.")
+    if user.is_pending:
+        return fail("So'rovingiz hali tasdiqlanmagan. Superadmin tasdig'ini kuting.", 403)
     if not user.is_active:
         return fail("Bu foydalanuvchi bloklangan. Superuserga murojaat qiling.", 403)
     if not user.is_super and (user.branch is None or not user.branch.is_active):
@@ -98,6 +100,55 @@ def login(
     audit(db, request, user, "login", "Tizimga kirdi")
     db.commit()
     return RedirectResponse(_safe_next(next), status_code=303)
+
+
+@router.get("/register")
+def register_page(request: Request, db: Session = Depends(get_db)):
+    if request.session.get("uid"):
+        return RedirectResponse("/", status_code=303)
+    return render(request, "register.html", branches=active_branches(db), form={}, error=None)
+
+
+@router.post("/register")
+def register(
+    request: Request,
+    full_name: str = Form(""),
+    username: str = Form(""),
+    password: str = Form(""),
+    confirm: str = Form(""),
+    branch_id: str = Form(""),
+    db: Session = Depends(get_db),
+):
+    full_name, username = full_name.strip()[:120], username.strip()
+    bid = parse_int(branch_id)
+    form = {"full_name": full_name, "username": username, "branch_id": bid}
+
+    def fail(message: str, status: int = 422):
+        return render(request, "register.html", status_code=status, branches=active_branches(db),
+                      form=form, error=message)
+
+    branch = db.get(Branch, bid) if bid else None
+    if not full_name:
+        return fail("Ism familiyangizni kiriting.")
+    if not USERNAME_RE.match(username):
+        return fail("Login 3–64 ta belgi: lotin harflari, raqamlar, nuqta, chiziqcha yoki pastki chiziq.")
+    if db.scalar(select(User.id).where(func.lower(User.username) == username.lower())):
+        return fail("Bunday login band.")
+    if len(password) < 8:
+        return fail("Parol kamida 8 ta belgidan iborat bo'lsin.")
+    if password != confirm:
+        return fail("Parollar bir xil emas.")
+    if branch is None or not branch.is_active:
+        return fail("Filialni tanlang.")
+
+    new = User(username=username, full_name=full_name, password_hash=hash_password(password),
+               role=ROLE_ADMIN, branch_id=branch.id, status=STATUS_PENDING)
+    db.add(new)
+    db.flush()
+    audit(db, request, None, "register_request", f"So'rov yuborildi: {username} ({branch.name})")
+    db.commit()
+    flash(request, "So'rovingiz yuborildi. Superadmin tasdiqlagach tizimga kira olasiz.")
+    return RedirectResponse("/login", status_code=303)
 
 
 @router.post("/logout")

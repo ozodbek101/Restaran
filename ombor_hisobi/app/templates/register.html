@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ro'yxatdan o'tish · {{ settings.app_name }}{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<div class="login">
+  <form class="card login-card" method="post" action="/register">
+    <h1>Ro'yxatdan o'tish</h1>
+    <p class="muted">Filial admini sifatida so'rov yuboring. Superadmin tasdiqlagach kira olasiz.</p>
+    {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label for="full_name">Ism familiya</label>
+    <input id="full_name" name="full_name" value="{{ form.full_name or '' }}" maxlength="120" required autofocus>
+    <label for="username">Login</label>
+    <input id="username" name="username" value="{{ form.username or '' }}" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="password">Parol</label>
+    <input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirm">Parolni tasdiqlang</label>
+    <input id="confirm" type="password" name="confirm" autocomplete="new-password" minlength="8" required>
+    <label for="branch_id">Filial</label>
+    <select id="branch_id" name="branch_id" required>
+      <option value="">— tanlang —</option>
+      {% for b in branches %}<option value="{{ b.id }}" {{ 'selected' if form.branch_id == b.id }}>{{ b.name }}</option>{% endfor %}
+    </select>
+    <button class="btn primary wide" type="submit">So'rov yuborish</button>
+    <a class="btn wide" href="/login">Hisobingiz bormi? Kirish</a>
+  </form>
+</div>
+{% endblock %}

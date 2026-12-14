@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}So'rovlar · {{ settings.app_name }}{% endblock %}
+{% block content %}
+<div class="head"><div class="grow">
+  <h1>Kirish so'rovlari</h1>
+  <p class="muted">Ro'yxatdan o'tgan filial adminlari shu yerda kutadi. Tasdiqlagach, ular tizimga kira oladi.</p>
+</div></div>
+
+{% if not items %}
+<div class="card">Hozircha kutayotgan so'rov yo'q.</div>
+{% else %}
+<div class="tbl">
+  <table class="stack">
+    <thead><tr><th>Ism familiya</th><th>Login</th><th>Filial</th><th>So'rov vaqti</th><th></th></tr></thead>
+    <tbody>
+    {% for u in items %}
+      <tr>
+        <td class="strong">{{ u.full_name or u.username }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.branch.name if u.branch else '—' }}</td>
+        <td>{{ u.created_at|dt }}</td>
+        <td class="keep row-btns">
+          <form method="post" action="/admin/requests/{{ u.id }}/approve">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <button class="btn in sm" type="submit">Tasdiqlash</button>
+          </form>
+          <form method="post" action="/admin/requests/{{ u.id }}/reject">
+            <input type="hidden" name="csrf_token" value="{{ csrf }}">
+            <button class="btn danger sm" type="submit">Rad etish</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

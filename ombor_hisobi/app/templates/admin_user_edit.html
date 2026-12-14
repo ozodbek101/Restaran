@@ -26,14 +26,6 @@
       <a class="btn" href="/admin/users">Orqaga</a>
     </div>
   </form>
-
-  <h2>Yangi parol o'rnatish</h2>
-  <form class="card stack-form" method="post" action="/admin/users/{{ u.id }}/password">
-    <input type="hidden" name="csrf_token" value="{{ csrf }}">
-    <label for="password">Yangi parol (kamida 8 belgi)</label>
-    <input id="password" name="password" type="text" minlength="8" required autocomplete="off">
-    <label class="check"><input type="checkbox" name="must_change" value="on" checked> Keyingi kirishda parolni almashtirsin</label>
-    <button class="btn" type="submit">Parolni o'rnatish</button>
-  </form>
+  <p class="muted small">Yangi parol o'rnatish uchun foydalanuvchilar jadvalida "Parol" ustunidagi ko'zcha tugmasini bosing.</p>
 </div>
 {% endblock %}

@@ -137,6 +137,17 @@
     });
   });
 
+  // Foydalanuvchilar jadvali: ko'zcha tugmasi -> yangi parol oynasi.
+  document.querySelectorAll("[data-pw-toggle]").forEach(function (btn) {
+    var dialog = document.getElementById(btn.getAttribute("data-pw-toggle"));
+    if (!dialog) return;
+    btn.addEventListener("click", function () { dialog.showModal(); });
+    dialog.querySelectorAll("[data-pw-close]").forEach(function (b) {
+      b.addEventListener("click", function () { dialog.close(); });
+    });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  });
+
   // Foydalanuvchi formasi: superuser uchun filial maydoni kerak emas.
   document.querySelectorAll("[data-role-select]").forEach(function (sel) {
     var field = sel.form.querySelector("[data-branch-field]");

@@ -4,7 +4,9 @@
 <div class="head"><div class="grow">
   <h1>Foydalanuvchilar</h1>
   <p class="muted">Filial admini faqat o'z filialini ko'radi va o'sha filialga yozuv kiritadi. Superuser hamma filialni ko'radi va sozlaydi.</p>
-</div></div>
+</div>
+{% if pending %}<a class="btn danger" href="/admin/requests">{{ pending }} ta kutayotgan so'rov</a>{% endif %}
+</div>
 
 {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
 <form class="card filters" method="post" action="/admin/users">
@@ -27,16 +29,38 @@
 
 <div class="tbl">
   <table class="stack">
-    <thead><tr><th>Login</th><th>Ism</th><th>Rol</th><th>Filial</th><th>Holat</th><th>Oxirgi kirish</th><th></th></tr></thead>
+    <thead><tr><th>Ism familiyasi</th><th>Login</th><th>Parol</th><th>Filial</th><th>Holati</th><th>Amal</th></tr></thead>
     <tbody>
     {% for u in items %}
       <tr>
-        <td class="strong">{{ u.username }}{% if u.id == user.id %} <span class="muted">(siz)</span>{% endif %}</td>
-        <td>{{ u.full_name }}</td>
-        <td>{% if u.is_super %}<span class="b out">Superuser</span>{% else %}Filial admini{% endif %}</td>
+        <td class="strong">{{ u.full_name or u.username }}
+          {% if u.id == user.id %}<span class="b off">siz</span>{% endif %}
+          {% if u.is_super %}<span class="b out">Superuser</span>{% endif %}
+        </td>
+        <td>{{ u.username }}</td>
+        <td>
+          <span class="pw-row">
+            <span class="pw-dots">••••••••</span>
+            <button class="eye-btn" type="button" data-pw-toggle="pw-{{ u.id }}" aria-label="Yangi parol o'rnatish" title="Yangi parol o'rnatish">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+          <dialog class="pw-dialog" id="pw-{{ u.id }}">
+            <form class="stack-form" method="post" action="/admin/users/{{ u.id }}/password">
+              <input type="hidden" name="csrf_token" value="{{ csrf }}">
+              <h2>{{ u.username }} uchun yangi parol</h2>
+              <label for="pwf-{{ u.id }}">Yangi parol (kamida 8 belgi)</label>
+              <input id="pwf-{{ u.id }}" name="password" type="text" minlength="8" required autocomplete="off">
+              <label class="check"><input type="checkbox" name="must_change" value="on" checked> Keyingi kirishda parolni almashtirsin</label>
+              <div class="row-btns">
+                <button class="btn primary" type="submit">Saqlash</button>
+                <button class="btn" type="button" data-pw-close>Bekor qilish</button>
+              </div>
+            </form>
+          </dialog>
+        </td>
         <td>{{ u.branch.name if u.branch else '—' }}</td>
         <td>{% if u.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">bloklangan</span>{% endif %}</td>
-        <td>{{ u.last_login_at|dt or '—' }}</td>
         <td class="keep"><a class="btn sm" href="/admin/users/{{ u.id }}">Tahrirlash</a></td>
       </tr>
     {% endfor %}
