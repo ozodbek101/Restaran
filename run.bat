@@ -6,7 +6,7 @@ REM ---- ZIP chiqarilganmi? ----
 if not exist "app\main.py" (
   echo [XATO] Sayt fayllari topilmadi.
   echo ZIP faylni avval chiqarib oling: ZIP ustida o'ng tugma - Extract All.
-  echo Keyin chiqarilgan papkadagi ombor_hisobi\run.bat ni ishga tushiring.
+  echo Keyin chiqarilgan papkadagi run.bat ni ishga tushiring.
   pause
   exit /b 1
 )
