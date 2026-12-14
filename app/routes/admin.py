@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from ..backup import BACKUP_NAME_RE, list_backups, make_backup, sqlite_path
 from ..config import settings
 from ..db import get_db
-from ..models import ROLE_ADMIN, ROLE_SUPER, STATUS_ACTIVE, STATUS_PENDING, AuditLog, Branch, Product, User
+from ..models import ROLE_ADMIN, ROLE_SUPER, STATUS_ACTIVE, STATUS_PENDING, AuditLog, Branch, Movement, Product, User
 from ..security import hash_password
 from ..web import USERNAME_RE, audit, current_user, flash, fmt_qty, local_now, parse_int, parse_qty, render, super_user
 
@@ -160,9 +160,16 @@ def user_edit(request: Request, uid: int, user: User = Depends(super_user), db: 
     return _user_edit_page(request, db, target)
 
 
+def _user_has_movements(db: Session, uid: int) -> bool:
+    return bool(db.scalar(
+        select(func.count(Movement.id)).where(or_(Movement.created_by == uid, Movement.cancelled_by == uid))
+    ))
+
+
 def _user_edit_page(request, db, target, error=None, status=200):
     return render(request, "admin_user_edit.html", status_code=status, nav="users", u=target, error=error,
-                  branches=list(db.scalars(select(Branch).order_by(Branch.id))))
+                  branches=list(db.scalars(select(Branch).order_by(Branch.id))),
+                  can_delete=not _user_has_movements(db, target.id))
 
 
 @router.post("/users/{uid}")
@@ -230,6 +237,30 @@ def request_reject(request: Request, uid: int, user: User = Depends(super_user),
     db.commit()
     flash(request, f"{target.username} so'rovi rad etildi.")
     return _redirect("/admin/requests")
+
+
+@router.post("/users/{uid}/delete")
+def user_delete(request: Request, uid: int, user: User = Depends(super_user), db: Session = Depends(get_db)):
+    target = db.get(User, uid) or _not_found()
+    if target.id == user.id:
+        return _user_edit_page(request, db, target, "O'zingizni o'chira olmaysiz.", 422)
+    if _user_has_movements(db, target.id):
+        return _user_edit_page(
+            request, db, target,
+            "Bu foydalanuvchi yozuv kiritgan, shuning uchun uni o'chirib bo'lmaydi. Buning o'rniga bloklang.", 422,
+        )
+    if target.is_super:
+        others = db.scalar(select(func.count(User.id)).where(
+            User.role == ROLE_SUPER, User.is_active.is_(True), User.id != target.id)) or 0
+        if not others:
+            return _user_edit_page(request, db, target, "Kamida bitta faol superuser qolishi kerak.", 422)
+    username = target.username
+    db.query(AuditLog).filter(AuditLog.user_id == target.id).update({"user_id": None})
+    db.delete(target)
+    audit(db, request, user, "user_delete", f"Foydalanuvchi butunlay o'chirildi: {username}")
+    db.commit()
+    flash(request, f"{username} butunlay o'chirildi.")
+    return _redirect("/admin/users")
 
 
 @router.post("/users/{uid}/password")

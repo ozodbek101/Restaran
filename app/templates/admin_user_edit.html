@@ -2,9 +2,21 @@
 {% block title %}{{ u.username }} · tahrirlash{% endblock %}
 {% block content %}
 <div class="narrow">
-  <h1>{{ u.username }}</h1>
-  <p class="muted">Yaratilgan: {{ u.created_at|dt }} · oxirgi kirish: {{ u.last_login_at|dt or '—' }}</p>
+
+  <div class="card user-head">
+    <span class="avatar-lg">{{ (u.full_name or u.username)[:2]|upper }}</span>
+    <div class="user-head-info">
+      <h1>{{ u.full_name or u.username }}</h1>
+      <p class="muted">@{{ u.username }}
+        {% if u.is_super %}<span class="b out">Superuser</span>{% else %}<span class="b off">{{ u.branch.name if u.branch else 'Filial biriktirilmagan' }}</span>{% endif %}
+        {% if u.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">bloklangan</span>{% endif %}
+      </p>
+      <p class="muted small">Yaratilgan: {{ u.created_at|dt }} · oxirgi kirish: {{ u.last_login_at|dt or 'hali kirmagan' }}</p>
+    </div>
+  </div>
+
   {% if error %}<div class="flash err" role="alert">{{ error }}</div>{% endif %}
+
   <form class="card stack-form" method="post" action="/admin/users/{{ u.id }}">
     <input type="hidden" name="csrf_token" value="{{ csrf }}">
     <label for="full_name">Ism familiya</label>
@@ -27,5 +39,20 @@
     </div>
   </form>
   <p class="muted small">Yangi parol o'rnatish uchun foydalanuvchilar jadvalida "Parol" ustunidagi ko'zcha tugmasini bosing.</p>
+
+  {% if u.id != user.id %}
+  <div class="card danger-zone">
+    <h2>Xavfli hudud</h2>
+    {% if can_delete %}
+      <p class="muted">Bu foydalanuvchi hali birorta ham kirim/chiqim yozuvi kiritmagan, shuning uchun uni butunlay o'chirish mumkin. Bu amalni qaytarib bo'lmaydi.</p>
+      <form method="post" action="/admin/users/{{ u.id }}/delete" data-confirm="{{ u.username }} butunlay o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="btn danger" type="submit">Foydalanuvchini butunlay o'chirish</button>
+      </form>
+    {% else %}
+      <p class="muted">Bu foydalanuvchi allaqachon kirim/chiqim yozuvi kiritgan, shuning uchun tarixni saqlab qolish uchun uni o'chirib bo'lmaydi. Kerak bo'lsa, yuqoridagi "Faol" belgisini olib tashlab bloklang.</p>
+    {% endif %}
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

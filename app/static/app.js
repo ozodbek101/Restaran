@@ -156,6 +156,13 @@
     sync();
   });
 
+  // Xavfli amal (masalan, o'chirish): yuborishdan oldin tasdiqlash so'raladi.
+  document.querySelectorAll("form[data-confirm]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      if (!window.confirm(f.getAttribute("data-confirm"))) e.preventDefault();
+    });
+  });
+
   // Ikki marta bosilib, ikki marta saqlanishining oldini olish (boshqa formalar).
   document.querySelectorAll("form[method=post]").forEach(function (f) {
     if (f.id === "entry-form") return;

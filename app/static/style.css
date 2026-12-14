@@ -202,6 +202,16 @@ tr.weekend td:first-child{color:var(--out)}
 .login-card .btn{margin-top:18px}
 .login-card .btn+.btn{margin-top:10px}
 
+/* foydalanuvchi tahrirlash: sarlavha kartasi va xavfli hudud */
+.user-head{display:flex;align-items:center;gap:16px}
+.user-head h1{font-size:20px;margin:0 0 4px}
+.user-head-info{min-width:0}
+.user-head-info .b{margin-right:4px}
+.avatar-lg{display:flex;align-items:center;justify-content:center;width:56px;height:56px;flex:none;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:20px}
+.danger-zone{border-color:var(--err)}
+.danger-zone h2{margin:0 0 6px;font-size:16px;color:var(--err)}
+.danger-zone p{margin:0 0 12px}
+
 /* parol ustuni: nuqtalar + ko'zcha (yangi parol oynasini ochadi) */
 .pw-row{display:inline-flex;align-items:center;gap:8px}
 .pw-dots{letter-spacing:2px;color:var(--muted)}
