@@ -6,7 +6,10 @@
     <h1>Kirim-chiqim tarixi</h1>
     <p class="muted">{{ start|d }} – {{ end|d }} · {{ branch.name if branch else 'Barcha filiallar' }} · {{ total }} ta yozuv</p>
   </div>
-  <a class="btn" href="/movements.xlsx?{{ qs }}">Excelga yuklab olish</a>
+  <div class="dl-group">
+    <a class="btn xlsx" href="/movements.xlsx?{{ qs }}">Excel</a>
+    <a class="btn pdf" href="/movements.pdf?{{ qs }}">PDF</a>
+  </div>
 </div>
 
 <form class="card filters" method="get" action="/movements">

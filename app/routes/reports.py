@@ -157,7 +157,8 @@ def report_pdf(
     rows = [[r["product"].name, r["product"].unit, fmt_qty_pdf(r["opening"]), fmt_qty_pdf(r["inc"]),
              fmt_qty_pdf(r["out"]), fmt_qty_pdf(r["closing"]), fmt_qty_pdf(r["avg_out"])]
             for r in data["rows"]]
-    return pdf_response(f"hisobot_{s:%Y%m%d}_{e:%Y%m%d}.pdf", title, intro, headers, rows)
+    return pdf_response(f"hisobot_{s:%Y%m%d}_{e:%Y%m%d}.pdf", title, intro, headers, rows,
+                        right_cols={2, 3, 4, 5, 6})
 
 
 def _product(db: Session, raw) -> Product | None:

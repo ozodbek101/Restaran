@@ -4,6 +4,7 @@ from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from reportlab.lib.units import mm
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -11,6 +12,7 @@ from ..config import settings
 from ..db import get_db
 from ..excel import Qty, add_sheet, new_workbook, workbook_response
 from ..models import KIND_IN, Movement, Product, User, utcnow
+from ..pdf import fmt_qty_pdf, pdf_response
 from ..services import lock_branch, min_future_balance
 from ..web import (
     KIND_LABELS,
@@ -101,6 +103,25 @@ def movements_excel(
                "Kiritilgan vaqt", "Holat", "Bekor qilish sababi"],
               rows, intro=[f"Harakatlar: {fmt_date(s)} – {fmt_date(e)} · {b.name if b else 'Barcha filiallar'}"])
     return workbook_response(wb, f"harakatlar_{s:%Y%m%d}_{e:%Y%m%d}.xlsx")
+
+
+@router.get("/movements.pdf")
+def movements_pdf(
+    start: str = "", end: str = "", kind: str = "", product: str = "", branch: str = "", status: str = "",
+    user: User = Depends(current_user), db: Session = Depends(get_db),
+):
+    stmt, b, s, e, _ = _filters(db, user, start, end, kind, product, branch, status)
+    items = db.scalars(stmt.order_by(Movement.day, Movement.id).limit(5_000))
+    title = f"Harakatlar: {fmt_date(s)} - {fmt_date(e)}"
+    intro = [b.name if b else "Barcha filiallar"]
+    headers = ["Sana", "Filial", "Mahsulot", "Birlik", "Turi", "Miqdor", "Izoh", "Kiritgan",
+               "Kiritilgan vaqt", "Holat", "Sabab"]
+    rows = [[fmt_date(m.day), m.branch.name, m.product.name, m.product.unit, KIND_LABELS[m.kind],
+             fmt_qty_pdf(m.qty_milli), m.note, m.creator.display_name, fmt_dt(m.created_at),
+             "Bekor qilingan" if m.cancelled_at else "Faol", m.cancel_reason] for m in items]
+    col_widths = [w * mm for w in (18, 20, 36, 13, 15, 16, 34, 26, 28, 22, 30)]
+    return pdf_response(f"harakatlar_{s:%Y%m%d}_{e:%Y%m%d}.pdf", title, intro, headers, rows,
+                        col_widths=col_widths, right_cols={5})
 
 
 def _get_movement(db: Session, user: User, mid: int) -> Movement:
