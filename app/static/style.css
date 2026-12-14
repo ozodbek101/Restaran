@@ -108,6 +108,7 @@ label.check input{width:22px;height:22px;min-height:0;flex:none}
 .narrow{max-width:620px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-bottom:18px}
 .head .grow{flex:1 1 320px}
+.dl-group{display:flex;gap:8px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 
 /* xabarlar */

@@ -6,7 +6,10 @@
     <h1>Hisobot: {{ start|d }} – {{ end|d }}</h1>
     <p class="muted">{{ branch.name if branch else 'Barcha filiallar' }} · {{ data.days }} kun · boshlang'ich qoldiq + kirim − chiqim = yakuniy qoldiq</p>
   </div>
-  <a class="btn" href="/reports.xlsx?{{ qs }}">Excelga yuklab olish</a>
+  <div class="dl-group">
+    <a class="btn" href="/reports.xlsx?{{ qs }}">Excel</a>
+    <a class="btn" href="/reports.pdf?{{ qs }}">PDF</a>
+  </div>
 </div>
 
 {% set action = "/reports" %}

@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from ..db import get_db
 from ..excel import Qty, add_sheet, new_workbook, workbook_response
 from ..models import Product, User
+from ..pdf import fmt_qty_pdf, pdf_response
 from ..services import branch_period_sums, period_report, product_daily
 from ..web import (
     active_branches,
@@ -139,6 +140,24 @@ def report_excel(
                        + [Qty(sums.get((x.id, r["product"].id), (0, 0))[idx]) for x in branches]
                        for r in data["rows"]], intro)
     return workbook_response(wb, f"hisobot_{s:%Y%m%d}_{e:%Y%m%d}.xlsx")
+
+
+@router.get("/reports.pdf")
+def report_pdf(
+    preset: str = "", month: str = "", start: str = "", end: str = "", branch: str = "",
+    user: User = Depends(current_user), db: Session = Depends(get_db),
+):
+    s, e, _ = resolve_range(preset, month, start, end)
+    b = resolve_branch(db, user, branch, allow_all=True)
+    data = period_report(db, b.id if b else None, s, e)
+    title = f"Hisobot: {fmt_date(s)} - {fmt_date(e)}"
+    intro = [f"{_label(b)} · Kunlar soni: {data['days']}"]
+    headers = ["Mahsulot", "Birlik", "Boshlang'ich qoldiq", "Kirim", "Chiqim", "Yakuniy qoldiq",
+               "O'rtacha kunlik chiqim"]
+    rows = [[r["product"].name, r["product"].unit, fmt_qty_pdf(r["opening"]), fmt_qty_pdf(r["inc"]),
+             fmt_qty_pdf(r["out"]), fmt_qty_pdf(r["closing"]), fmt_qty_pdf(r["avg_out"])]
+            for r in data["rows"]]
+    return pdf_response(f"hisobot_{s:%Y%m%d}_{e:%Y%m%d}.pdf", title, intro, headers, rows)
 
 
 def _product(db: Session, raw) -> Product | None:
