@@ -38,7 +38,7 @@ Filial admini boshqa filialning ma'lumotini hech qanday yo'l bilan ko'ra olmaydi
 1. Python'ni o'rnating: https://www.python.org/downloads/ (3.10 yoki yangisi). O'rnatishning birinchi oynasida **"Add python.exe to PATH"** belgisini albatta qo'ying.
 2. GitHub sahifasida **Code**, keyin **Download ZIP** ni bosing.
 3. ZIP faylni **chiqarib oling**: ustida o'ng tugma, keyin **Extract All**. ZIP ichidan to'g'ridan-to'g'ri ishga tushirsangiz, ishlamaydi.
-4. Chiqarilgan papkada `ombor_hisobi` ichidagi `run.bat` ni ikki marta bosing.
+4. Chiqarilgan papkada `run.bat` ni ikki marta bosing.
 5. Qora oyna ochiladi. Birinchi marta kutubxonalar o'rnatiladi (1–3 daqiqa, internet kerak). Keyin brauzer o'zi http://localhost:8000 ni ochadi.
 6. Windows "Brandmauer" (Firewall) ruxsat so'rasa, **Ruxsat berish** ni bosing.
 7. **Qora oynani yopmang**: yopsangiz, sayt to'xtaydi.
@@ -46,7 +46,6 @@ Filial admini boshqa filialning ma'lumotini hech qanday yo'l bilan ko'ra olmaydi
 **Linux / macOS:**
 
 ```bash
-cd ombor_hisobi
 ./run.sh
 ```
 
@@ -80,8 +79,8 @@ Sayt telefonda ham qulay ishlaydi.
 ```bash
 sudo apt update && sudo apt install -y python3 python3-venv nginx git
 sudo useradd --system --create-home --home-dir /opt/ombor_hisobi ombor
-sudo git clone https://github.com/mirjalolqalandarov/Restaran.git /tmp/restaran
-sudo cp -r /tmp/restaran/ombor_hisobi/. /opt/ombor_hisobi/
+sudo git clone https://github.com/ozodbek101/Restaran.git /tmp/restaran
+sudo cp -r /tmp/restaran/. /opt/ombor_hisobi/
 sudo chown -R ombor:ombor /opt/ombor_hisobi
 cd /opt/ombor_hisobi
 sudo -u ombor python3 -m venv .venv
@@ -112,18 +111,17 @@ HTTPS yoqilgandan keyin `.env` faylida `COOKIE_SECURE=1` qilib, `sudo systemctl 
 ### Docker bilan (muqobil)
 
 ```bash
-cd ombor_hisobi
 cp .env.example .env
 docker compose up -d --build
 ```
 
-Ma'lumotlar `ombor_hisobi/data/` papkasida saqlanadi. Konteyner yangilansa ham ular o'chmaydi.
+Ma'lumotlar `data/` papkasida saqlanadi. Konteyner yangilansa ham ular o'chmaydi.
 
 ### Yangilash
 
 ```bash
 cd /tmp/restaran && sudo git pull
-sudo rsync -a --exclude data --exclude .env --exclude .venv /tmp/restaran/ombor_hisobi/ /opt/ombor_hisobi/
+sudo rsync -a --exclude data --exclude .env --exclude .venv /tmp/restaran/ /opt/ombor_hisobi/
 sudo chown -R ombor:ombor /opt/ombor_hisobi
 sudo -u ombor /opt/ombor_hisobi/.venv/bin/pip install -r /opt/ombor_hisobi/requirements.txt
 sudo systemctl restart ombor
@@ -178,7 +176,7 @@ python -m pytest -q
 ### Papka tuzilishi
 
 ```
-ombor_hisobi/
+Restaran/
 ├── app/
 │   ├── main.py          # ilova, xatolarni ushlash, xavfsizlik sarlavhalari
 │   ├── config.py        # sozlamalar (.env)
