@@ -83,6 +83,10 @@ main{padding-top:22px;padding-bottom:40px}
 .btn.in{background:#167a3a;border-color:#167a3a;color:#fff}
 .btn.out{background:#b8420d;border-color:#b8420d;color:#fff}
 .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+.btn.xlsx{background:#1d6f42;border-color:#1d6f42;color:#fff}
+.btn.xlsx:hover{background:#17592f}
+.btn.pdf{background:#c0392b;border-color:#c0392b;color:#fff}
+.btn.pdf:hover{background:#9e2f22}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .btn.big{min-height:52px;padding:0 28px;font-size:17px}
