@@ -135,6 +135,8 @@ table{width:100%;border-collapse:collapse}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:13px;color:var(--muted);font-weight:650;background:var(--soft);white-space:nowrap;vertical-align:bottom}
 .th-sub{font-weight:400;font-size:12px}
+th.in-col{color:var(--in)}
+th.out-col{color:var(--out)}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:var(--soft)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
