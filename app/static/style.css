@@ -267,6 +267,7 @@ tr.weekend td:first-child{color:var(--out)}
   .stack td{display:flow-root;border:0;padding:3px 12px 3px 8.4em;text-align:start;white-space:normal}
   .stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-7.9em;color:var(--muted);font-size:13px;white-space:normal}
   .stack td:empty{display:none}
+  .stack td.bar-col{display:none}
   .stack td[colspan]{padding-left:12px}
   .stack td[colspan]::before{display:none}
   .entry-bottom .btn.big{flex:none;padding:0 22px}
