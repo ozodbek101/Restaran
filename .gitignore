@@ -1,2 +1,14 @@
+# Ma'lumotlar bazasi, zaxira nusxalar va maxfiy kalit gitga tushmasin
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
 .DS_Store
 .claude/
