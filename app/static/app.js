@@ -129,11 +129,13 @@
     });
   });
 
-  // Hisobot: oy tanlansa — darhol ko'rsatish; sana o'zgarsa — oy tanlovi tozalanadi.
-  document.querySelectorAll("[data-month]").forEach(function (m) {
-    m.addEventListener("change", function () { if (m.value) m.form.submit(); });
-    m.form.querySelectorAll("[data-range]").forEach(function (d) {
-      d.addEventListener("change", function () { m.value = ""; });
+  // Excel/PDF yuklash: joriy filtr (sana, filial va h.k.) bilan yuklaydi, "Enter" esa Ko'rsatishni ishlatadi.
+  document.querySelectorAll("button[formaction][form]").forEach(function (btn) {
+    var form = document.getElementById(btn.getAttribute("form"));
+    if (!form) return;
+    btn.addEventListener("click", function () {
+      var qs = new URLSearchParams(new FormData(form)).toString();
+      window.location.href = btn.getAttribute("formaction") + (qs ? "?" + qs : "");
     });
   });
 

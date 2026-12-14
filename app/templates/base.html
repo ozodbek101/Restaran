@@ -73,7 +73,6 @@
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><span>So'rovlar</span>
         {% if pending_requests %}<span class="b off" style="margin-left:auto">{{ pending_requests }}</span>{% endif %}
       </a>
-      {{ item("/admin/audit", "audit", "i-audit", "Audit") }}
       {{ item("/admin/backup", "backup", "i-backup", "Zaxira") }}
       {% endif %}
     </nav>
@@ -124,6 +123,6 @@
   {{ self.content() }}
 </main>
 {% endif %}
-<script src="/static/app.js?v=8"></script>
+<script src="/static/app.js?v=9"></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
     <p class="muted">{{ branch.name if branch else 'Barcha filiallar' }} · {{ data.days }} kun · boshlang'ich qoldiq + kirim − chiqim = yakuniy qoldiq</p>
   </div>
   <div class="dl-group">
-    <a class="btn xlsx" href="/reports.xlsx?{{ qs }}">Excel</a>
-    <a class="btn pdf" href="/reports.pdf?{{ qs }}">PDF</a>
+    <button class="btn xlsx" type="button" form="period-form" formaction="/reports.xlsx">Excel</button>
+    <button class="btn pdf" type="button" form="period-form" formaction="/reports.pdf">PDF</button>
   </div>
 </div>
 

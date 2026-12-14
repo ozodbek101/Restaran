@@ -5,7 +5,7 @@
     <a class="chip {{ 'on' if preset == key }}" href="{{ action }}?preset={{ key }}{{ extra_qs }}">{{ label }}</a>
     {% endfor %}
   </div>
-  <form class="filters" method="get" action="{{ action }}">
+  <form class="filters" method="get" action="{{ action }}" id="period-form">
     {{ extra_fields }}
     {% if branches %}
     <div><label for="p-branch">Filial</label>
@@ -13,9 +13,8 @@
         {% for b in branches %}<option value="{{ b.id }}" {{ 'selected' if branch and b.id == branch.id }}>{{ b.name }}</option>{% endfor %}
       </select></div>
     {% endif %}
-    <div><label for="p-month">Oy bo'yicha</label><input id="p-month" type="month" name="month" value="{{ month }}" data-month></div>
-    <div><label for="p-start">Boshlanish</label><input id="p-start" type="date" name="start" value="{{ start.isoformat() }}" data-range></div>
-    <div><label for="p-end">Tugash</label><input id="p-end" type="date" name="end" value="{{ end.isoformat() }}" data-range></div>
+    <div><label for="p-start">Boshlanish</label><input id="p-start" type="date" name="start" value="{{ start.isoformat() }}"></div>
+    <div><label for="p-end">Tugash</label><input id="p-end" type="date" name="end" value="{{ end.isoformat() }}"></div>
     <div><button class="btn primary wide" type="submit">Ko'rsatish</button></div>
   </form>
 </div>

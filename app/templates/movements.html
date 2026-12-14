@@ -7,12 +7,12 @@
     <p class="muted">{{ start|d }} – {{ end|d }} · {{ branch.name if branch else 'Barcha filiallar' }} · {{ total }} ta yozuv</p>
   </div>
   <div class="dl-group">
-    <a class="btn xlsx" href="/movements.xlsx?{{ qs }}">Excel</a>
-    <a class="btn pdf" href="/movements.pdf?{{ qs }}">PDF</a>
+    <button class="btn xlsx" type="button" form="movements-filters" formaction="/movements.xlsx">Excel</button>
+    <button class="btn pdf" type="button" form="movements-filters" formaction="/movements.pdf">PDF</button>
   </div>
 </div>
 
-<form class="card filters" method="get" action="/movements">
+<form class="card filters" method="get" action="/movements" id="movements-filters">
   <div><label for="f-start">Boshlanish</label><input id="f-start" type="date" name="start" value="{{ params.start }}"></div>
   <div><label for="f-end">Tugash</label><input id="f-end" type="date" name="end" value="{{ params.end }}"></div>
   {% if branches %}
