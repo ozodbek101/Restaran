@@ -232,9 +232,9 @@ tr.weekend td:first-child{color:var(--out)}
 /* parol ustuni: nuqtalar + "o'zgartirish" tugmasi (asl parol ko'rsatilmaydi, shifrlangan) */
 .pw-row{display:inline-flex;align-items:center;gap:8px}
 .pw-dots{letter-spacing:2px;color:var(--muted)}
-.pw-reset-btn{display:inline-flex;align-items:center;gap:5px;height:32px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;padding:0 12px 0 10px;font:inherit;font-size:13px;font-weight:650;white-space:nowrap}
-.pw-reset-btn:hover{color:var(--ink);border-color:var(--muted)}
-.pw-reset-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);cursor:pointer;padding:0}
+.eye-btn:hover{color:var(--ink);border-color:var(--muted)}
+.eye-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pw-dialog{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--ink);max-width:360px;width:90vw}
 .pw-dialog::backdrop{background:rgba(0,0,0,.45)}
 .pw-dialog h2{margin:0 0 4px;font-size:17px}
