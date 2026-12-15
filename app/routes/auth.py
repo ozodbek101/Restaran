@@ -87,9 +87,9 @@ def login(
     if user.is_pending:
         return fail("So'rovingiz hali tasdiqlanmagan. Superadmin tasdig'ini kuting.", 403)
     if not user.is_active:
-        return fail("Bu foydalanuvchi bloklangan. Superuserga murojaat qiling.", 403)
+        return fail("Bu foydalanuvchi bloklangan. Superadminga murojaat qiling.", 403)
     if not user.is_super and (user.branch is None or not user.branch.is_active):
-        return fail("Filialingiz faol emas yoki biriktirilmagan. Superuserga murojaat qiling.", 403)
+        return fail("Filialingiz faol emas yoki biriktirilmagan. Superadminga murojaat qiling.", 403)
 
     with _lock:
         _fails.pop(key, None)

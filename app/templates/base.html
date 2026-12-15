@@ -82,7 +82,7 @@
           <span class="avatar">{{ user.display_name[:2]|upper }}</span>
           <span class="account-info">
             <b>{{ user.display_name }}</b>
-            <small>{% if user.is_super %}Superuser{% else %}{{ user.branch.name }}{% endif %}</small>
+            <small>{% if user.is_super %}Superadmin{% else %}{{ user.branch.name }}{% endif %}</small>
           </span>
         </a>
         <form method="post" action="/logout">
@@ -100,7 +100,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <a class="brand" href="/"><span>{{ settings.app_name }}</span></a>
-      <span class="topbar-who">{% if user.is_super %}Superuser{% else %}{{ user.branch.name }}{% endif %}</span>
+      <span class="topbar-who">{% if user.is_super %}Superadmin{% else %}{{ user.branch.name }}{% endif %}</span>
       {% if user.is_super %}
       <a class="theme-btn bell" href="/admin/requests" aria-label="So'rovlar" title="So'rovlar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg>

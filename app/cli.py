@@ -54,7 +54,7 @@ def main(argv=None) -> int:
             if user:
                 print("Bunday login mavjud. Parolni tiklash uchun: reset-password", args.username)
                 return 1
-            user = User(username=args.username, full_name="Superuser", role=ROLE_SUPER,
+            user = User(username=args.username, full_name="Superadmin", role=ROLE_SUPER,
                         password_hash=hash_password(_ask_password()))
             db.add(user)
         else:

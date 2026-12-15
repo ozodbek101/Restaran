@@ -29,7 +29,7 @@
     </div>
   </form>
   {% else %}
-  {% if not m.cancelled_at %}<div class="flash info">Bu yozuvni bekor qilish huquqingiz yo'q (faqat oxirgi {{ settings.backdate_days }} kun yozuvlari). Superuserga murojaat qiling.</div>{% endif %}
+  {% if not m.cancelled_at %}<div class="flash info">Bu yozuvni bekor qilish huquqingiz yo'q (faqat oxirgi {{ settings.backdate_days }} kun yozuvlari). Superadminga murojaat qiling.</div>{% endif %}
   <p><a class="btn" href="{{ back }}">Orqaga</a></p>
   {% endif %}
 </div>

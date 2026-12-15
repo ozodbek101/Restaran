@@ -8,7 +8,7 @@
     <div class="user-head-info">
       <h1>{{ u.full_name or u.username }}</h1>
       <p class="muted">@{{ u.username }}
-        {% if u.is_super %}<span class="b out">Superuser</span>{% else %}<span class="b off">{{ u.branch.name if u.branch else 'Filial biriktirilmagan' }}</span>{% endif %}
+        {% if u.is_super %}<span class="b out">Superadmin</span>{% else %}<span class="b off">{{ u.branch.name if u.branch else 'Filial biriktirilmagan' }}</span>{% endif %}
         {% if u.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">bloklangan</span>{% endif %}
       </p>
       <p class="muted small">Yaratilgan: {{ u.created_at|dt }} · oxirgi kirish: {{ u.last_login_at|dt or 'hali kirmagan' }}</p>
@@ -24,7 +24,7 @@
     <label for="role">Rol</label>
     <select id="role" name="role" data-role-select>
       <option value="admin" {{ 'selected' if not u.is_super }}>Filial admini</option>
-      <option value="superuser" {{ 'selected' if u.is_super }}>Superuser</option>
+      <option value="superuser" {{ 'selected' if u.is_super }}>Superadmin</option>
     </select>
     <div data-branch-field>
       <label for="branch_id">Filial</label>

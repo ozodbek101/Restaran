@@ -3,7 +3,7 @@
 {% block content %}
 <div class="head"><div class="grow">
   <h1>Foydalanuvchilar</h1>
-  <p class="muted">Filial admini faqat o'z filialini ko'radi va o'sha filialga yozuv kiritadi. Superuser hamma filialni ko'radi va sozlaydi.</p>
+  <p class="muted">Filial admini faqat o'z filialini ko'radi va o'sha filialga yozuv kiritadi. Superadmin hamma filialni ko'radi va sozlaydi.</p>
 </div>
 {% if pending %}<a class="btn danger" href="/admin/requests">{{ pending }} ta kutayotgan so'rov</a>{% endif %}
 </div>
@@ -17,7 +17,7 @@
   <div><label for="u-role">Rol</label>
     <select id="u-role" name="role" data-role-select>
       <option value="admin" {{ 'selected' if form.role == 'admin' }}>Filial admini</option>
-      <option value="superuser" {{ 'selected' if form.role == 'superuser' }}>Superuser</option>
+      <option value="superuser" {{ 'selected' if form.role == 'superuser' }}>Superadmin</option>
     </select></div>
   <div data-branch-field><label for="u-branch">Filial</label>
     <select id="u-branch" name="branch_id"><option value="">— tanlang —</option>
@@ -63,7 +63,7 @@
             </form>
           </dialog>
         </td>
-        <td>{% if u.is_super %}<span class="b out">Superuser</span>{% else %}<span class="b off">Admin</span>{% endif %}</td>
+        <td>{% if u.is_super %}<span class="b out">Superadmin</span>{% else %}<span class="b off">Admin</span>{% endif %}</td>
         <td>{{ u.branch.name if u.branch else '—' }}</td>
         <td>{% if u.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">bloklangan</span>{% endif %}</td>
         <td class="keep"><a class="btn sm" href="/admin/users/{{ u.id }}">Tahrirlash</a></td>

@@ -15,7 +15,7 @@ Bu veb-sayt kafe filiallarida mahsulot (kartoshka, sabzi, piyoz, go'sht, un...) 
 
 | Rol | Nimani ko'radi | Nima qila oladi |
 |---|---|---|
-| **Superuser** (1 ta yoki undan ko'p) | Barcha filiallarni | Hamma narsa: filiallar, adminlar, mahsulotlar ro'yxati, istalgan sana bilan yozuv, istalgan yozuvni bekor qilish, audit jurnali, zaxira nusxa |
+| **Superadmin** (1 ta yoki undan ko'p) | Barcha filiallarni | Hamma narsa: filiallar, adminlar, mahsulotlar ro'yxati, istalgan sana bilan yozuv, istalgan yozuvni bekor qilish, audit jurnali, zaxira nusxa |
 | **Filial admini** (har filialga 1 yoki bir nechta) | **Faqat o'z filialini** | O'z filiali uchun kirim, chiqim, qoldiq sanash; tarix va hisobotlarni ko'rish; oxirgi 3 kunlik o'z yozuvini sabab bilan bekor qilish |
 
 Filial admini boshqa filialning ma'lumotini hech qanday yo'l bilan ko'ra olmaydi va unga yozuv kirita olmaydi. Bu testlar bilan tekshirilgan.
@@ -26,7 +26,7 @@ Filial admini boshqa filialning ma'lumotini hech qanday yo'l bilan ko'ra olmaydi
 - Filial, foydalanuvchi va mahsulot ham o'chirilmaydi, faqat "nofaol" qilinadi.
 - Qoldiqdan ko'p chiqim kiritib bo'lmaydi. Orqa sana bilan kiritilganda ham, keyingi kunlarda qoldiq manfiy bo'lib qolmasligi tekshiriladi.
 - Har bir muhim amal (kirish, yozuv, bekor qilish, sozlama o'zgarishi) **audit jurnali**ga yoziladi.
-- Har kuni bazaning to'liq **zaxira nusxasi** avtomatik olinadi (oxirgi 60 kunlik saqlanadi). Superuser "Zaxira" bo'limidan nusxani yuklab olishi mumkin.
+- Har kuni bazaning to'liq **zaxira nusxasi** avtomatik olinadi (oxirgi 60 kunlik saqlanadi). Superadmin "Zaxira" bo'limidan nusxani yuklab olishi mumkin.
 - Miqdorlar butun son bo'lib saqlanadi (mingdan bir aniqlikda), shuning uchun yig'indilarda yaxlitlash xatosi bo'lmaydi.
 
 ## Tez ishga tushirish (kompyuterda sinab ko'rish)
