@@ -28,13 +28,12 @@
 
 <div class="tbl">
   <table class="stack">
-    <thead><tr><th>Ism familiyasi</th><th>Login</th><th>Parol</th><th>Filial</th><th>Holati</th><th>Amal</th></tr></thead>
+    <thead><tr><th>Ism familiyasi</th><th>Login</th><th>Parol</th><th>Lavozim</th><th>Filial</th><th>Holati</th><th>Amal</th></tr></thead>
     <tbody>
     {% for u in items %}
       <tr>
         <td class="strong">{{ u.full_name or u.username }}
           {% if u.id == user.id %}<span class="b off">siz</span>{% endif %}
-          {% if u.is_super %}<span class="b out">Superuser</span>{% endif %}
         </td>
         <td>{{ u.username }}</td>
         <td>
@@ -49,7 +48,13 @@
               <input type="hidden" name="csrf_token" value="{{ csrf }}">
               <h2>{{ u.username }} uchun yangi parol</h2>
               <label for="pwf-{{ u.id }}">Yangi parol (kamida 8 belgi)</label>
-              <input id="pwf-{{ u.id }}" name="password" type="text" minlength="8" required autocomplete="off">
+              <div class="pw-field">
+                <input id="pwf-{{ u.id }}" name="password" type="password" minlength="8" required autocomplete="off">
+                <button class="pw-eye" type="button" data-pw-show aria-label="Parolni ko'rsatish" title="Parolni ko'rsatish">
+                  <svg class="i-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="i-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.22 4.44M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg>
+                </button>
+              </div>
               <label class="check"><input type="checkbox" name="must_change" value="on" checked> Keyingi kirishda parolni almashtirsin</label>
               <div class="row-btns">
                 <button class="btn primary" type="submit">Saqlash</button>
@@ -58,6 +63,7 @@
             </form>
           </dialog>
         </td>
+        <td>{% if u.is_super %}<span class="b out">Superuser</span>{% else %}<span class="b off">Admin</span>{% endif %}</td>
         <td>{{ u.branch.name if u.branch else '—' }}</td>
         <td>{% if u.is_active %}<span class="b in">faol</span>{% else %}<span class="b off">bloklangan</span>{% endif %}</td>
         <td class="keep"><a class="btn sm" href="/admin/users/{{ u.id }}">Tahrirlash</a></td>
