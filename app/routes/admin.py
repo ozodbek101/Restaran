@@ -105,7 +105,7 @@ def _users_page(request, db, error=None, form=None, status=200):
     pending = db.scalar(select(func.count(User.id)).where(User.status == STATUS_PENDING)) or 0
     return render(request, "admin_users.html", status_code=status, nav="users", items=items, pending=pending,
                   branches=list(db.scalars(select(Branch).order_by(Branch.id))), error=error,
-                  form=form or {"role": ROLE_ADMIN, "must_change": "on"})
+                  form=form or {"role": ROLE_ADMIN})
 
 
 def _role_branch_error(db: Session, role: str, branch_id: int | None) -> str | None:
@@ -126,12 +126,12 @@ def users(request: Request, user: User = Depends(super_user), db: Session = Depe
 @router.post("/users")
 def user_create(
     request: Request, username: str = Form(""), full_name: str = Form(""), password: str = Form(""),
-    role: str = Form(ROLE_ADMIN), branch_id: str = Form(""), must_change: str = Form(""),
+    role: str = Form(ROLE_ADMIN), branch_id: str = Form(""),
     user: User = Depends(super_user), db: Session = Depends(get_db),
 ):
     username, full_name = username.strip(), full_name.strip()[:120]
     bid = parse_int(branch_id)
-    form = {"username": username, "full_name": full_name, "role": role, "branch_id": bid, "must_change": must_change}
+    form = {"username": username, "full_name": full_name, "role": role, "branch_id": bid}
     error = None
     if not USERNAME_RE.match(username):
         error = "Login 3–64 ta belgi: lotin harflari, raqamlar, nuqta, chiziqcha yoki pastki chiziq."
@@ -144,7 +144,7 @@ def user_create(
     if error:
         return _users_page(request, db, error, form, 422)
     new = User(username=username, full_name=full_name, password_hash=hash_password(password), role=role,
-               branch_id=bid if role == ROLE_ADMIN else None, must_change_password=bool(must_change))
+               branch_id=bid if role == ROLE_ADMIN else None)
     db.add(new)
     db.flush()
     where = new.branch.name if new.branch else "barcha filiallar"

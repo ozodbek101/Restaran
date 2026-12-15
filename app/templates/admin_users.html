@@ -23,7 +23,6 @@
     <select id="u-branch" name="branch_id"><option value="">— tanlang —</option>
       {% for b in branches %}<option value="{{ b.id }}" {{ 'selected' if form.branch_id == b.id }}>{{ b.name }}{% if not b.is_active %} (nofaol){% endif %}</option>{% endfor %}
     </select></div>
-  <div><label class="check"><input type="checkbox" name="must_change" value="on" {{ 'checked' if form.must_change }}> Birinchi kirishda parolni almashtirsin</label></div>
   <div><button class="btn primary wide" type="submit">Yaratish</button></div>
 </form>
 

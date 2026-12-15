@@ -139,6 +139,20 @@
     });
   });
 
+  // Parol maydoni: ko'zcha tugmasi bosilsa parol ochiq matn sifatida ko'rinadi.
+  document.querySelectorAll("[data-pw-show]").forEach(function (btn) {
+    var input = btn.parentElement.querySelector("input");
+    if (!input) return;
+    btn.addEventListener("click", function () {
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.classList.toggle("on", show);
+      var label = show ? "Parolni yashirish" : "Parolni ko'rsatish";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  });
+
   // Foydalanuvchilar jadvali: ko'zcha tugmasi -> yangi parol oynasi.
   document.querySelectorAll("[data-pw-toggle]").forEach(function (btn) {
     var dialog = document.getElementById(btn.getAttribute("data-pw-toggle"));

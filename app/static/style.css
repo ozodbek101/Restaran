@@ -209,6 +209,16 @@ tr.weekend td:first-child{color:var(--out)}
 .login-card .btn{margin-top:18px}
 .login-card .btn+.btn{margin-top:10px}
 
+/* parol maydoni: ko'rsatish/yashirish ko'zchasi */
+.pw-field{position:relative}
+.pw-field input{padding-right:40px;width:100%}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.pw-eye:hover{color:var(--ink)}
+.pw-eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pw-eye .i-eye-off{display:none}
+.pw-eye.on .i-eye{display:none}
+.pw-eye.on .i-eye-off{display:block}
+
 /* foydalanuvchi tahrirlash: sarlavha kartasi va xavfli hudud */
 .user-head{display:flex;align-items:center;gap:16px}
 .user-head h1{font-size:20px;margin:0 0 4px}
